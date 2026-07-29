@@ -15,3 +15,18 @@ traffic_stops |> skimr::skim_without_charts()
 # 107 variables, mostly numeric 
 # 18,980 recorded incidents
 # missingness is not much of an issue, except for search_duration
+
+traffic_stops |> 
+  filter(srch_initiated == "Y") |> 
+  count(race, sex) |> 
+  view()
+
+traffic_stops |> 
+  filter(srch_initiated == "N") |> 
+  count(race, sex) |> 
+  view()
+
+traffic_stops |> 
+  count(beat) |> 
+  view()
+
