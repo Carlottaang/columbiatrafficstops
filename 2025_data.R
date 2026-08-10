@@ -16,6 +16,18 @@ traffic_stops |> skimr::skim_without_charts()
 # 18,980 recorded incidents
 # missingness is not much of an issue, except for search_duration
 
+
+traffic_2025 <- traffic_stops |>  
+  group_by(race) |> 
+  summarize(count = n())
+
+ggplot(traffic_2025, aes(x = race, y = count)) +
+  geom_col() 
+
+ggplot(traffic_stops)
+
+
+
 traffic_stops |> 
   filter(srch_initiated == "Y") |> 
   count(race, sex) |> 
